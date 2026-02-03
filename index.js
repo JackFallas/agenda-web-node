@@ -1,4 +1,4 @@
-// Cuarta clase a crear
+// Sexta clase a crear
 
 // Importaciones
 import dotenv from "dotenv";

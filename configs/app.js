@@ -1,4 +1,4 @@
-// Tercera clase a crear
+// quinta clase a crear
 
 `use strict`;
 
@@ -6,6 +6,8 @@
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
+import helmet from "helmet";
+import { helmetConfiguration } from "./helmet-configuration";
 import { CorsOptions} from "./cors-configuration";
 import { dbConnection } from "./db";
 
@@ -16,6 +18,8 @@ const BASE_URL = '/agendaWebAdmin/v1';
 //Configuracion de lso middlewares
 // Se almacenan en una funcion para ser exportados y usados
 const middlewares = (app) => {
+    // Relizamos la implementacion de seguridad a nuestra app.
+    app.use(helmet(helmetConfiguration));
     // Permite el uso de formulario y su limite de tamaño es de 10mb
     app.use(express.urlencoded({ extended: false, limit: '10mb'}));
     // Permite el uso JSON y su limite de tamaño es de 10mb
